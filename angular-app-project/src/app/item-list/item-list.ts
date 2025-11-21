@@ -11,24 +11,25 @@ import { WebItem } from '../shared/models/item.model';
   styleUrl: './item-list.css',
 })
 export class ItemListComponent {
+
   items: WebItem[] = [
     {
       id: 1,
       title: 'HTML & CSS',
-      description: 'Основи створення інтерфейсів та верстки.',
+      description: 'Основи створення розмітки та стилізації сторінок.',
       difficulty: 'beginner',
     },
     {
       id: 2,
       title: 'JavaScript',
-      description: 'Фундаментальна мова у веб-розробці.',
+      description: 'Мова програмування для веб-розробки.',
       difficulty: 'intermediate',
     },
     {
       id: 3,
       title: 'Angular',
-      description: 'Потужний фронтенд-фреймворк для SPA.',
+      description: 'Фреймворк для побудови SPA.',
       difficulty: 'advanced',
-    },
+    }
   ];
 }

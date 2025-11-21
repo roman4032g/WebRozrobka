@@ -1,5 +1,11 @@
-<div class="card">
+<div class="card" [ngClass]="{ advanced: item.difficulty === 'advanced' }">
   <h3>{{ item.title }}</h3>
+
   <p>{{ item.description }}</p>
+
   <span class="tag">{{ item.difficulty }}</span>
+
+  <div *ngIf="item.difficulty === 'advanced'" class="special">
+    ⭐ Поглиблений модуль!
+  </div>
 </div>
