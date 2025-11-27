@@ -2,15 +2,17 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ItemCardComponent } from '../item-card/item-card';
 import { WebItem } from '../shared/models/item.model';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-item-list',
   standalone: true,
-  imports: [CommonModule, ItemCardComponent],
+  imports: [CommonModule, FormsModule, ItemCardComponent],
   templateUrl: './item-list.html',
   styleUrl: './item-list.css',
 })
 export class ItemListComponent {
+  search: string = '';
 
   items: WebItem[] = [
     {
@@ -35,4 +37,17 @@ export class ItemListComponent {
       image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuy9JMpL520mudqoHdRbIhbzrXuf4vGHjNBA&s'
     }
   ];
+
+  filteredItems(): WebItem[] {
+    const q = this.search.trim().toLowerCase();
+    if (!q) return this.items;
+    return this.items.filter(i =>
+      i.title.toLowerCase().includes(q) ||
+      i.description.toLowerCase().includes(q) ||
+      i.difficulty.toLowerCase().includes(q)
+    );
+  }
+  onItemSelected(item: WebItem): void {
+    console.log('Обрано модуль:', item);
+  }
 }

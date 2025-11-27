@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { WebItem } from '../shared/models/item.model';
 import { NgClass, NgIf } from '@angular/common';
 
@@ -11,4 +11,9 @@ import { NgClass, NgIf } from '@angular/common';
 })
 export class ItemCardComponent {
   @Input() item!: WebItem;
+  @Output() select = new EventEmitter<WebItem>();
+
+  onSelect(): void {
+    this.select.emit(this.item);
+  }
 }
