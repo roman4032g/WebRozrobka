@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import { WebItem } from '../models/item.model';
+import { map } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -30,9 +32,25 @@ export class DataService {
     }
   ];
 
+  private itemsSubject = new BehaviorSubject<WebItem[]>(this.items);
+
+  items$ = this.itemsSubject.asObservable();
+
   constructor() {}
 
-  getItems(): WebItem[] {
-    return this.items;
+  getItems(): Observable<WebItem[]> {
+    return of(this.items);
+  }
+
+  filterItems(query: string) {
+    const lower = query.toLowerCase();
+
+    const filtered = this.items.filter(item =>
+      item.title.toLowerCase().includes(lower) ||
+      item.description.toLowerCase().includes(lower) ||
+      item.difficulty.toLowerCase().includes(lower)
+    );
+
+    this.itemsSubject.next(filtered);
   }
 }

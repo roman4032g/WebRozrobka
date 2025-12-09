@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Subscription } from 'rxjs';
 import { ItemCardComponent } from '../item-card/item-card';
 import { WebItem } from '../shared/models/item.model';
 import { DataService } from '../shared/services/data.service';
@@ -12,31 +13,26 @@ import { DataService } from '../shared/services/data.service';
   templateUrl: './item-list.html',
   styleUrl: './item-list.css',
 })
-export class ItemListComponent implements OnInit {
+export class ItemListComponent implements OnInit, OnDestroy {
 
   items: WebItem[] = [];
   search: string = '';
-  selectedItem?: WebItem;
+
+  private sub!: Subscription;
 
   constructor(private dataService: DataService) {}
 
   ngOnInit(): void {
-    this.items = this.dataService.getItems();
+    this.sub = this.dataService.items$.subscribe(data => {
+      this.items = data;
+    });
   }
 
-  filteredItems(): WebItem[] {
-    if (!this.search) return this.items;
-
-    const lower = this.search.toLowerCase();
-
-    return this.items.filter(item =>
-      item.title.toLowerCase().includes(lower) ||
-      item.description.toLowerCase().includes(lower) ||
-      item.difficulty.toLowerCase().includes(lower)
-    );
+  onSearchChange() {
+    this.dataService.filterItems(this.search);
   }
 
-  onItemSelected(item: WebItem) {
-    this.selectedItem = item;
+  ngOnDestroy(): void {
+    if (this.sub) this.sub.unsubscribe();
   }
 }
