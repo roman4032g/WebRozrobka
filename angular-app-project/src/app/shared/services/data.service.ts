@@ -1,3 +1,4 @@
+// src/app/shared/services/data.service.ts
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { WebItem } from '../models/item.model';
@@ -35,7 +36,6 @@ export class DataService {
   ];
 
   private itemsSubject = new BehaviorSubject<WebItem[]>(this.items);
-
   items$ = this.itemsSubject.asObservable();
 
   constructor() {}
@@ -48,9 +48,13 @@ export class DataService {
     return of(this.items.find(i => i.id === id));
   }
 
-  filterItems(search: string): void {
-    const lower = search.toLowerCase();
+  filterItems(query: string): void {
+    if (!query) {
+      this.itemsSubject.next(this.items);
+      return;
+    }
 
+    const lower = query.toLowerCase();
     const filtered = this.items.filter(i =>
       i.title.toLowerCase().includes(lower) ||
       i.description.toLowerCase().includes(lower) ||

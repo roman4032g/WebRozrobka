@@ -1,16 +1,17 @@
 <h2>Навчальні модулі веб-розробки</h2>
 
 <div class="search">
-  <input
-    type="text"
-    placeholder="Пошук (назва, опис, складність)"
-    [(ngModel)]="search"
-    (ngModelChange)="onSearchChange()" />
+  <input type="text"
+         placeholder="Пошук (назва, опис, складність)"
+         [(ngModel)]="search"
+         (ngModelChange)="onSearchChange()" />
+  <span *ngIf="search">Пошук: "{{ search }}"</span>
 </div>
 
 <div class="list">
+
   <app-item-card
-    *ngFor="let module of items"
+    *ngFor="let module of items$ | async"
     [item]="module">
   </app-item-card>
 </div>

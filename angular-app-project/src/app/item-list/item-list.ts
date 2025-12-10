@@ -1,10 +1,11 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+// src/app/item-list/item-list.ts
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Subscription } from 'rxjs';
 import { ItemCardComponent } from '../item-card/item-card';
-import { WebItem } from '../shared/models/item.model';
 import { DataService } from '../shared/services/data.service';
+import { Observable } from 'rxjs';
+import { WebItem } from '../shared/models/item.model';
 
 @Component({
   selector: 'app-item-list',
@@ -13,26 +14,16 @@ import { DataService } from '../shared/services/data.service';
   templateUrl: './item-list.html',
   styleUrl: './item-list.css',
 })
-export class ItemListComponent implements OnInit, OnDestroy {
+export class ItemListComponent {
 
-  items: WebItem[] = [];
+  items$: Observable<WebItem[]>;
   search: string = '';
 
-  private sub!: Subscription;
-
-  constructor(private dataService: DataService) {}
-
-  ngOnInit(): void {
-    this.sub = this.dataService.items$.subscribe(data => {
-      this.items = data;
-    });
+  constructor(public dataService: DataService) {
+    this.items$ = this.dataService.items$;
   }
 
   onSearchChange() {
     this.dataService.filterItems(this.search);
-  }
-
-  ngOnDestroy(): void {
-    if (this.sub) this.sub.unsubscribe();
   }
 }
