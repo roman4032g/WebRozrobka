@@ -1,0 +1,16 @@
+<div *ngIf="item" class="details">
+  <h2>{{ item.title }}</h2>
+
+  <img [src]="item.image" class="big-img" />
+
+  <p class="desc">{{ item.description }}</p>
+
+  <div class="extra">
+    <h3>Детальна інформація</h3>
+    <p>{{ item.details }}</p>
+  </div>
+
+  <p class="tag">Складність: <strong>{{ item.difficulty }}</strong></p>
+
+  <a routerLink="/items" class="back">← Назад до списку</a>
+</div>

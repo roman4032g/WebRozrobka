@@ -1,21 +1,13 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterModule } from '@angular/router';
 import { HeaderComponent } from './header/header';
 import { FooterComponent } from './footer/footer';
-import { ItemListComponent } from '../item-list/item-list';
 
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [
-    RouterOutlet,
-    HeaderComponent,
-    FooterComponent,
-    ItemListComponent
-  ],
+  imports: [RouterModule, HeaderComponent, FooterComponent],
   templateUrl: './layout.html',
-  styleUrl: './layout.css',
+  styleUrl: './layout.css'
 })
-export class Layout {
-  appName = 'Web — розробка додатків';
-}
+export class Layout {}

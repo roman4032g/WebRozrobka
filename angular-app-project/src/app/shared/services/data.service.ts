@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { WebItem } from '../models/item.model';
-import { map } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -14,21 +13,24 @@ export class DataService {
       title: 'HTML & CSS',
       description: 'Основи створення розмітки та стилізації сторінок.',
       difficulty: 'beginner',
-      image: 'https://younglinux.info/images/htmlcss/intro/html5_css3_logo.png'
+      image: 'https://younglinux.info/images/htmlcss/intro/html5_css3_logo.png',
+      details: 'Повний курс: блокові елементи, flexbox, grid, адаптивність.'
     },
     {
       id: 2,
       title: 'JavaScript',
       description: 'Мова програмування для веб-розробки.',
       difficulty: 'intermediate',
-      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRx-ff2zb8QcPnQtdO7EfpSCYBLl5Fi3Y1kTg&s'
+      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRx-ff2zb8QcPnQtdO7EfpSCYBLl5Fi3Y1kTg&s',
+      details: 'DOM, події, асинхронність, API, патерни розробки.'
     },
     {
       id: 3,
       title: 'Angular',
       description: 'Фреймворк для побудови SPA.',
       difficulty: 'advanced',
-      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuy9JMpL520mudqoHdRbIhbzrXuf4vGHjNBA&s'
+      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuy9JMpL520mudqoHdRbIhbzrXuf4vGHjNBA&s',
+      details: 'Компоненти, DI, маршрути, RxJS, сигнали, оптимізація.'
     }
   ];
 
@@ -42,13 +44,17 @@ export class DataService {
     return of(this.items);
   }
 
-  filterItems(query: string) {
-    const lower = query.toLowerCase();
+  getItemById(id: number): Observable<WebItem | undefined> {
+    return of(this.items.find(i => i.id === id));
+  }
 
-    const filtered = this.items.filter(item =>
-      item.title.toLowerCase().includes(lower) ||
-      item.description.toLowerCase().includes(lower) ||
-      item.difficulty.toLowerCase().includes(lower)
+  filterItems(search: string): void {
+    const lower = search.toLowerCase();
+
+    const filtered = this.items.filter(i =>
+      i.title.toLowerCase().includes(lower) ||
+      i.description.toLowerCase().includes(lower) ||
+      i.difficulty.toLowerCase().includes(lower)
     );
 
     this.itemsSubject.next(filtered);

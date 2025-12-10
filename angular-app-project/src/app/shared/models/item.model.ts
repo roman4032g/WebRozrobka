@@ -4,4 +4,5 @@ export interface WebItem {
   description: string;
   difficulty: 'beginner' | 'intermediate' | 'advanced';
   image: string;
+  details: string;  
 }
