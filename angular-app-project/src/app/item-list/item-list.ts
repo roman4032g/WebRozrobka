@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';            // <- додано
+import { RouterModule } from '@angular/router';
 import { ItemCardComponent } from '../item-card/item-card';
 import { DataService } from '../shared/services/data.service';
 import { Observable } from 'rxjs';
