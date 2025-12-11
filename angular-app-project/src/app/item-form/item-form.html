@@ -1,0 +1,51 @@
+<h2>{{ isEdit ? 'Редагування елемента' : 'Створення нового елемента' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+  <label>
+    Назва:
+    <input formControlName="title">
+  </label>
+  <div class="error" *ngIf="control('title')?.touched && control('title')?.invalid">
+    Поле обов'язкове
+  </div>
+
+  <label>
+    Опис:
+    <textarea formControlName="description"></textarea>
+  </label>
+  <div class="error" *ngIf="control('description')?.touched && control('description')?.invalid">
+    Поле обов'язкове
+  </div>
+
+  <label>
+    Рівень складності:
+    <select formControlName="difficulty">
+      <option value="">Оберіть складність</option>
+      <option value="beginner">Beginner</option>
+      <option value="intermediate">Intermediate</option>
+      <option value="advanced">Advanced</option>
+    </select>
+  </label>
+  <div class="error" *ngIf="control('difficulty')?.touched && control('difficulty')?.invalid">
+    Поле обов'язкове
+  </div>
+
+  <label>
+    Зображення (URL):
+    <input formControlName="image">
+  </label>
+  <div class="error" *ngIf="control('image')?.touched && control('image')?.invalid">
+    Поле обов'язкове
+  </div>
+
+  <label>
+    Деталі:
+    <textarea formControlName="details"></textarea>
+  </label>
+
+  <button type="submit">
+    {{ isEdit ? 'Оновити' : 'Створити' }}
+  </button>
+
+</form>

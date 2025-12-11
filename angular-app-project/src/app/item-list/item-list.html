@@ -7,7 +7,9 @@
          (ngModelChange)="onSearchChange()" />
   <span *ngIf="search">Пошук: "{{ search }}"</span>
 </div>
-
+<div style="margin-bottom: 20px;">
+  <a routerLink="/items/new" class="btn-add">+ Додати новий елемент</a>
+</div>
 <div class="list">
 
   <app-item-card

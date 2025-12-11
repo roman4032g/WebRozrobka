@@ -1,4 +1,3 @@
-// src/app/shared/services/data.service.ts
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { WebItem } from '../models/item.model';
@@ -46,6 +45,30 @@ export class DataService {
 
   getItemById(id: number): Observable<WebItem | undefined> {
     return of(this.items.find(i => i.id === id));
+  }
+
+  private generateId(): number {
+    if (this.items.length === 0) return 1;
+    return Math.max(...this.items.map(i => i.id)) + 1;
+  }
+
+  addItem(data: Omit<WebItem, 'id'>): void {
+    const newItem: WebItem = {
+      ...data,
+      id: this.generateId()
+    };
+
+    this.items.push(newItem);
+    this.itemsSubject.next([...this.items]);
+  }
+
+  updateItem(id: number, data: Omit<WebItem, 'id'>): void {
+    const index = this.items.findIndex(i => i.id === id);
+
+    if (index !== -1) {
+      this.items[index] = { ...this.items[index], ...data };
+      this.itemsSubject.next([...this.items]);
+    }
   }
 
   filterItems(query: string): void {
